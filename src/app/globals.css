@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 78% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 20%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 25 98% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 78% 39%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  /* Card styles */
+  .card-premium {
+    @apply bg-white rounded-xl border border-slate-100 shadow-card transition-all duration-300;
+  }
+  .card-premium:hover {
+    @apply shadow-card-hover -translate-y-0.5;
+  }
+
+  /* Badge styles */
+  .badge-rascunho {
+    @apply bg-slate-100 text-slate-600 border border-slate-200;
+  }
+  .badge-enviada {
+    @apply bg-blue-50 text-blue-700 border border-blue-200;
+  }
+  .badge-aprovada {
+    @apply bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+  .badge-recusada {
+    @apply bg-red-50 text-red-700 border border-red-200;
+  }
+  .badge-vencida {
+    @apply bg-amber-50 text-amber-700 border border-amber-200;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-jtc-navy to-jtc-blue bg-clip-text text-transparent;
+  }
+
+  /* Sidebar item */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+  .sidebar-item-active {
+    @apply bg-jtc-blue text-white shadow-sm;
+  }
+  .sidebar-item-inactive {
+    @apply text-slate-300 hover:bg-white/10 hover:text-white;
+  }
+  
+  /* Page header */
+  .page-header {
+    @apply px-8 py-6 border-b border-slate-100 bg-white sticky top-0 z-10;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply bg-white rounded-xl border border-slate-100 p-6 shadow-card;
+  }
+
+  /* Form section */
+  .form-section {
+    @apply bg-white rounded-xl border border-slate-100 p-6 shadow-card;
+  }
+  
+  /* Proposal preview */
+  .proposal-paper {
+    @apply bg-white shadow-[0_4px_40px_rgba(0,0,0,0.12)] rounded-lg overflow-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Wizard step */
+  .wizard-step-active {
+    @apply bg-jtc-blue text-white;
+  }
+  .wizard-step-completed {
+    @apply bg-jtc-blue/20 text-jtc-blue;
+  }
+  .wizard-step-pending {
+    @apply bg-slate-100 text-slate-400;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Animations */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .proposal-paper { box-shadow: none !important; }
+}

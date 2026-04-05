@@ -139,35 +139,38 @@ export function NovoClientePageClient() {
                 <h2 className="text-base font-semibold text-slate-800">{section.title}</h2>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                {section.fields.map((field) => (
-                  <div key={field.field} className={field.full ? 'col-span-2' : ''}>
-                    <Label htmlFor={`field-${field.field}`} className="mb-1.5 block">
-                      {field.label}
-                    </Label>
-                    {field.isSelect ? (
-                      <select
-                        id={`field-${field.field}`}
-                        value={(form as any)[field.field]}
-                        onChange={(e) => handleChange(field.field, e.target.value)}
-                        className="flex h-10 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-jtc-blue/20 focus:border-jtc-blue transition-all cursor-pointer"
-                      >
-                        <option value="">Selecionar...</option>
-                        {field.options?.map((opt) => (
-                          <option key={opt} value={opt}>{opt}</option>
-                        ))}
-                      </select>
-                    ) : (
-                      <Input
-                        id={`field-${field.field}`}
-                        type={field.type || 'text'}
-                        placeholder={field.placeholder}
-                        value={(form as any)[field.field]}
-                        onChange={(e) => handleChange(field.field, e.target.value)}
-                        required={field.required}
-                      />
-                    )}
-                  </div>
-                ))}
+                {section.fields.map((fieldBase) => {
+                  const field = fieldBase as any;
+                  return (
+                    <div key={field.field} className={field.full ? 'col-span-2' : ''}>
+                      <Label htmlFor={`field-${field.field}`} className="mb-1.5 block">
+                        {field.label}
+                      </Label>
+                      {field.isSelect ? (
+                        <select
+                          id={`field-${field.field}`}
+                          value={(form as any)[field.field]}
+                          onChange={(e) => handleChange(field.field, e.target.value)}
+                          className="flex h-10 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-jtc-blue/20 focus:border-jtc-blue transition-all cursor-pointer"
+                        >
+                          <option value="">Selecionar...</option>
+                          {field.options?.map((opt: string) => (
+                            <option key={opt} value={opt}>{opt}</option>
+                          ))}
+                        </select>
+                      ) : (
+                        <Input
+                          id={`field-${field.field}`}
+                          type={field.type || 'text'}
+                          placeholder={field.placeholder}
+                          value={(form as any)[field.field]}
+                          onChange={(e) => handleChange(field.field, e.target.value)}
+                          required={field.required}
+                        />
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             </div>
           ))}

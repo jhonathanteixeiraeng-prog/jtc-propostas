@@ -58,21 +58,21 @@ function renderContent(text: string) {
 function renderInvestimento(content: string, valor: number) {
   return (
     <div>
-      <table className="w-full border-collapse text-sm">
+      <table className="w-full border-collapse text-sm break-inside-avoid">
         <thead>
-          <tr style={{ backgroundColor: '#0F2D6B' }}>
+          <tr style={{ backgroundColor: '#0F2D6B' }} className="break-inside-avoid">
             <th className="text-left px-4 py-3 text-white font-semibold">Descrição</th>
             <th className="text-right px-4 py-3 text-white font-semibold">Valor</th>
           </tr>
         </thead>
         <tbody>
-          <tr className="border-b border-slate-100">
+          <tr className="border-b border-slate-100 break-inside-avoid">
             <td className="px-4 py-3 text-slate-700">Serviços conforme escopo apresentado</td>
             <td className="px-4 py-3 text-right font-semibold text-slate-800">{formatCurrency(valor)}</td>
           </tr>
         </tbody>
         <tfoot>
-          <tr style={{ backgroundColor: '#F8FAFC' }}>
+          <tr style={{ backgroundColor: '#F8FAFC' }} className="break-inside-avoid">
             <td className="px-4 py-3 font-bold text-slate-800">TOTAL</td>
             <td className="px-4 py-3 text-right font-bold text-xl" style={{ color: '#F97316' }}>
               {formatCurrency(valor)}
@@ -80,7 +80,7 @@ function renderInvestimento(content: string, valor: number) {
           </tr>
         </tfoot>
       </table>
-      <p className="text-xs text-slate-400 mt-2">*Valores em Reais (R$). Impostos inclusos conforme legislação vigente.</p>
+      <p className="text-xs text-slate-400 mt-2 break-inside-avoid">*Valores em Reais (R$). Impostos inclusos conforme legislação vigente.</p>
     </div>
   )
 }
@@ -97,52 +97,14 @@ export function ProposalDetailClient({ proposal }: ProposalDetailProps) {
   }
 
   const handleDownloadPDF = async () => {
-    setPrinting(true)
-    try {
-      // Dynamic import to avoid SSR issues
-      const jsPDF = (await import('jspdf')).default
-      const html2canvas = (await import('html2canvas')).default
-
-      const element = printRef.current
-      if (!element) return
-
-      const canvas = await html2canvas(element, {
-        scale: 2,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#ffffff',
-      })
-
-      const imgData = canvas.toDataURL('image/png')
-      const pdf = new jsPDF({
-        orientation: 'portrait',
-        unit: 'mm',
-        format: 'a4',
-      })
-
-      const pdfWidth = pdf.internal.pageSize.getWidth()
-      const pdfHeight = (canvas.height * pdfWidth) / canvas.width
-      const pageHeight = pdf.internal.pageSize.getHeight()
-      let heightLeft = pdfHeight
-      let position = 0
-
-      pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, pdfHeight)
-      heightLeft -= pageHeight
-
-      while (heightLeft >= 0) {
-        position = heightLeft - pdfHeight
-        pdf.addPage()
-        pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, pdfHeight)
-        heightLeft -= pageHeight
-      }
-
-      pdf.save(`Proposta_${proposal.numero}_JTC_Engenharia.pdf`)
-      toast({ title: '✅ PDF gerado!', description: 'O arquivo foi baixado com sucesso.', variant: 'success' as any })
-    } catch (err) {
-      toast({ title: 'Erro ao gerar PDF', description: 'Tente usar a opção de impressão.', variant: 'destructive' })
-    } finally {
-      setPrinting(false)
-    }
+    toast({ 
+      title: 'Dica Pró!', 
+      description: 'Use a opção "Salvar como PDF" na Destinação para um arquivo perfeito e com texto copiável.', 
+      variant: 'default' as any 
+    })
+    setTimeout(() => {
+      window.print()
+    }, 1000)
   }
 
   const handleChangeStatus = async (newStatus: string) => {
@@ -247,7 +209,7 @@ export function ProposalDetailClient({ proposal }: ProposalDetailProps) {
             <div ref={printRef} className="proposal-paper">
               {/* ===== CAPA ===== */}
               <div
-                className="relative overflow-hidden"
+                className="relative overflow-hidden break-inside-avoid"
                 style={{
                   background: 'linear-gradient(135deg, #0F2D6B 0%, #1E4BAE 50%, #0F2D6B 100%)',
                   minHeight: 320,
@@ -295,7 +257,7 @@ export function ProposalDetailClient({ proposal }: ProposalDetailProps) {
               </div>
 
               {/* ===== DADOS DO CLIENTE ===== */}
-              <div className="px-14 py-10 border-b border-slate-100">
+              <div className="px-14 py-10 border-b border-slate-100 break-inside-avoid">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-8 h-1 rounded-full" style={{ background: '#F97316' }} />
                   <h2 className="text-sm font-bold text-slate-400 uppercase tracking-widest">Dados do Cliente</h2>
@@ -313,7 +275,7 @@ export function ProposalDetailClient({ proposal }: ProposalDetailProps) {
 
               {/* ===== BLOCKS ===== */}
               {proposal.blocks.filter(b => b.visivel).map((block) => (
-                <div key={block.id} className="px-14 py-10 border-b border-slate-100">
+                <div key={block.id} className="px-14 py-10 border-b border-slate-100 break-inside-avoid">
                   <div className="flex items-center gap-3 mb-5">
                     <div className="w-8 h-1 rounded-full" style={{ background: '#1E4BAE' }} />
                     <h2 className="text-sm font-bold uppercase tracking-widest" style={{ color: '#64748B' }}>{block.titulo}</h2>
@@ -329,7 +291,7 @@ export function ProposalDetailClient({ proposal }: ProposalDetailProps) {
 
               {/* ===== CONDIÇÕES COMERCIAIS (always shown) ===== */}
               {!blocksByType['condicoes'] && (
-                <div className="px-14 py-10 border-b border-slate-100">
+                <div className="px-14 py-10 border-b border-slate-100 break-inside-avoid">
                   <div className="flex items-center gap-3 mb-5">
                     <div className="w-8 h-1 rounded-full" style={{ background: '#1E4BAE' }} />
                     <h2 className="text-sm font-bold uppercase tracking-widest" style={{ color: '#64748B' }}>Condições Comerciais</h2>
@@ -356,7 +318,7 @@ export function ProposalDetailClient({ proposal }: ProposalDetailProps) {
               )}
 
               {/* ===== ASSINATURA ===== */}
-              <div className="px-14 py-10">
+              <div className="px-14 py-10 break-inside-avoid">
                 <div className="grid grid-cols-2 gap-12 mt-4">
                   <div>
                     <div className="h-px bg-slate-200 mb-3" />

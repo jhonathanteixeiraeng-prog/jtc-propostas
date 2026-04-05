@@ -7,10 +7,11 @@ function generateNumber(): string {
   return `JTC-${year}-${String(num).padStart(3, '0')}`
 }
 
-export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
+export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id: proposalId } = await params
   try {
     const original = await prisma.proposal.findUnique({
-      where: { id: params.id },
+      where: { id: proposalId },
       include: { blocks: { orderBy: { ordem: 'asc' } } },
     })
 

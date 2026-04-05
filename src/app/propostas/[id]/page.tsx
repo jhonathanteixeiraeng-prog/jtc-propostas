@@ -2,9 +2,10 @@ import { prisma } from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import { ProposalDetailClient } from './ProposalDetailClient'
 
-export default async function ProposalDetailPage({ params }: { params: { id: string } }) {
+export default async function ProposalDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   const proposal = await prisma.proposal.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: {
       client: true,
       service: true,

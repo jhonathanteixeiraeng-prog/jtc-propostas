@@ -1,0 +1,29 @@
+.next/types/app/api/auth/[...nextauth]/route.ts(12,13): error TS2344: Type 'OmitWithTag<typeof import("/Users/jhonathanteixeira/Documents/DEV /Antigravity/APP Proposta JTC/src/app/api/auth/[...nextauth]/route"), "POST" | "PATCH" | "config" | "generateStaticParams" | ... 11 more ... | "DELETE", "">' does not satisfy the constraint '{ [x: string]: never; }'.
+  Property 'authOptions' is incompatible with index signature.
+    Type 'AuthOptions' is not assignable to type 'never'.
+.next/types/app/api/propostas/[id]/duplicate/route.ts(166,7): error TS2344: Type '{ __tag__: "POST"; __param_position__: "second"; __param_type__: { params: { id: string; }; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type '{ id: string; }' is missing the following properties from type 'Promise<any>': then, catch, finally, [Symbol.toStringTag]
+.next/types/app/api/propostas/[id]/route.ts(49,7): error TS2344: Type '{ __tag__: "GET"; __param_position__: "second"; __param_type__: { params: { id: string; }; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type '{ id: string; }' is missing the following properties from type 'Promise<any>': then, catch, finally, [Symbol.toStringTag]
+.next/types/app/api/propostas/[id]/route.ts(244,7): error TS2344: Type '{ __tag__: "DELETE"; __param_position__: "second"; __param_type__: { params: { id: string; }; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type '{ id: string; }' is missing the following properties from type 'Promise<any>': then, catch, finally, [Symbol.toStringTag]
+.next/types/app/api/propostas/[id]/route.ts(283,7): error TS2344: Type '{ __tag__: "PATCH"; __param_position__: "second"; __param_type__: { params: { id: string; }; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type '{ id: string; }' is missing the following properties from type 'Promise<any>': then, catch, finally, [Symbol.toStringTag]
+.next/types/app/propostas/[id]/page.ts(34,29): error TS2344: Type '{ params: { id: string; }; }' does not satisfy the constraint 'PageProps'.
+  Types of property 'params' are incompatible.
+    Type '{ id: string; }' is missing the following properties from type 'Promise<any>': then, catch, finally, [Symbol.toStringTag]
+src/app/clientes/novo/NovoClientePageClient.tsx(143,59): error TS2339: Property 'full' does not exist on type '{ label: string; field: string; placeholder: string; required: boolean; colSpan?: undefined; isSelect?: undefined; options?: undefined; } | { label: string; field: string; placeholder: string; colSpan: string; required?: undefined; isSelect?: undefined; options?: undefined; } | ... 7 more ... | { ...; }'.
+  Property 'full' does not exist on type '{ label: string; field: string; placeholder: string; required: boolean; colSpan?: undefined; isSelect?: undefined; options?: undefined; }'.
+src/app/clientes/novo/NovoClientePageClient.tsx(147,28): error TS2339: Property 'isSelect' does not exist on type '{ label: string; field: string; placeholder: string; required: boolean; colSpan?: undefined; isSelect?: undefined; options?: undefined; } | { label: string; field: string; placeholder: string; colSpan: string; required?: undefined; isSelect?: undefined; options?: undefined; } | ... 7 more ... | { ...; }'.
+  Property 'isSelect' does not exist on type '{ label: string; field: string; placeholder: string; required: boolean; type?: undefined; full?: undefined; }'.
+src/app/clientes/novo/NovoClientePageClient.tsx(155,32): error TS2339: Property 'options' does not exist on type '{ label: string; field: string; placeholder: string; required: boolean; colSpan?: undefined; isSelect?: undefined; options?: undefined; } | { label: string; field: string; placeholder: string; colSpan: string; required?: undefined; isSelect?: undefined; options?: undefined; } | ... 7 more ... | { ...; }'.
+  Property 'options' does not exist on type '{ label: string; field: string; placeholder: string; required: boolean; type?: undefined; full?: undefined; }'.
+src/app/clientes/novo/NovoClientePageClient.tsx(155,46): error TS7006: Parameter 'opt' implicitly has an 'any' type.
+src/app/clientes/novo/NovoClientePageClient.tsx(162,37): error TS2339: Property 'type' does not exist on type '{ label: string; field: string; placeholder: string; required: boolean; colSpan?: undefined; isSelect?: undefined; options?: undefined; } | { label: string; field: string; placeholder: string; colSpan: string; required?: undefined; isSelect?: undefined; options?: undefined; } | ... 7 more ... | { ...; }'.
+  Property 'type' does not exist on type '{ label: string; field: string; placeholder: string; required: boolean; colSpan?: undefined; isSelect?: undefined; options?: undefined; }'.
+src/app/clientes/novo/NovoClientePageClient.tsx(166,41): error TS2339: Property 'required' does not exist on type '{ label: string; field: string; placeholder: string; required: boolean; colSpan?: undefined; isSelect?: undefined; options?: undefined; } | { label: string; field: string; placeholder: string; colSpan: string; required?: undefined; isSelect?: undefined; options?: undefined; } | ... 7 more ... | { ...; }'.
+  Property 'required' does not exist on type '{ label: string; field: string; placeholder: string; full: boolean; isSelect?: undefined; options?: undefined; }'.
